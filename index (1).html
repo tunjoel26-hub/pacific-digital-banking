@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacific Digital Banking | Bank Smart. Anywhere. Anytime.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Brand Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        pacific: {
+                            green: '#0B3B2D',
+                            greenLight: '#0F4C3A',
+                            greenSoft: '#EBF3F0',
+                            gold: '#D4AF37',
+                            goldDark: '#B59124',
+                            goldSoft: '#FBF7E9',
+                            teal: '#008080',
+                            tealBright: '#0D9488',
+                            tealSoft: '#E6F4F4',
+                            surface: '#F8FAFC',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px 0 rgba(11, 59, 45, 0.05), 0 1px 2px -1px rgba(11, 59, 45, 0.03)',
+                        'card-hover': '0 10px 25px -5px rgba(11, 59, 45, 0.08), 0 8px 10px -6px rgba(11, 59, 45, 0.04)',
+                        'premium': '0 20px 35px -10px rgba(11, 59, 45, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-pacific-surface text-slate-800 antialiased selection:bg-pacific-teal selection:text-white pb-24 lg:pb-0">
+
+    <!-- Main Application Shell -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- ============================================================== -->
+        <!-- DESKTOP SIDEBAR NAVIGATION (Visible on lg and above)            -->
+        <!-- ============================================================== -->
+        <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-pacific-green text-white border-r border-emerald-900/60 z-30">
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3.5">
+                    <!-- Custom Pacific Emblem SVG -->
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-pacific-gold via-amber-300 to-pacific-goldDark p-0.5 shadow-lg shrink-0">
+                        <div class="w-full h-full bg-pacific-green rounded-[10px] flex items-center justify-center">
+                            <svg class="w-6 h-6 text-pacific-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 13.5c2-1.5 4.5-1.5 6.5 0s4.5 1.5 5.5 0" />
+                                <circle cx="12" cy="8.5" r="1.5" fill="currentColor" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-base tracking-wide text-white leading-tight">PACIFIC DIGITAL</h1>
+                        <p class="text-[11px] font-semibold tracking-widest text-pacific-gold uppercase">Banking PNG</p>
+                    </div>
+                </div>
+                <p class="mt-3 text-xs text-emerald-200/80 font-medium tracking-wide">Bank Smart. Anywhere. Anytime.</p>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto" aria-label="Desktop Navigation">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-300/60 mb-2">Banking Suite</p>
+
+                <button onclick="switchTab('personal')" data-nav="personal" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150 bg-white/10 text-white border-l-4 border-pacific-gold">
+                    <svg class="w-5 h-5 text-pacific-gold shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                    <span>Personal Banking</span>
+                </button>
+
+                <button onclick="switchTab('business')" data-nav="business" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/5 hover:text-white transition-all duration-150">
+                    <svg class="w-5 h-5 text-emerald-300/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>Business Banking</span>
+                    <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-pacific-teal/30 text-teal-200 border border-teal-400/20">CORP</span>
+                </button>
+
+                <button onclick="switchTab('payments')" data-nav="payments" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/5 hover:text-white transition-all duration-150">
+                    <svg class="w-5 h-5 text-emerald-300/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                    <span>Payments</span>
+                </button>
+
+                <button onclick="switchTab('security')" data-nav="security" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/5 hover:text-white transition-all duration-150">
+                    <svg class="w-5 h-5 text-emerald-300/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>Security</span>
+                </button>
+
+                <button onclick="switchTab('help')" data-nav="help" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/5 hover:text-white transition-all duration-150">
+                    <svg class="w-5 h-5 text-emerald-300/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>Help & Support</span>
+                </button>
+            </nav>
+
+            <!-- Live BPNG Kina Rate Widget -->
+            <div class="mx-4 mb-4 p-4 rounded-2xl bg-pacific-greenLight/90 border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-pacific-gold">PGK Indicative FX</span>
+                    <span class="flex items-center gap-1 text-[10px] text-emerald-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                    </span>
+                </div>
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-emerald-100">
+                        <span>1 PGK → AUD</span>
+                        <span class="font-semibold text-white">0.3842</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-100">
+                        <span>1 PGK → USD</span>
+                        <span class="font-semibold text-white">0.2515</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Profile Footer -->
+            <div class="p-4 border-t border-white/10 bg-black/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-pacific-gold text-pacific-green font-display font-bold flex items-center justify-center text-sm shadow">
+                        MK
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold text-white truncate">Merea Kila</p>
+                        <p class="text-xs text-emerald-300/80 truncate">Premier Client • Port Moresby</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ============================================================== -->
+        <!-- MAIN CONTENT AREA                                              -->
+        <!-- ============================================================== -->
+        <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
+
+            <!-- MOBILE HEADER (Visible below lg) -->
+            <header class="lg:hidden sticky top-0 z-30 bg-pacific-green text-white px-4 py-3.5 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-pacific-gold p-0.5 flex items-center justify-center">
+                            <div class="w-full h-full bg-pacific-green rounded-[10px] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-pacific-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="font-display font-bold text-sm tracking-wide leading-none">PACIFIC DIGITAL</h1>
+                            <p class="text-[10px] text-pacific-gold font-medium mt-0.5">Bank Smart. Anywhere. Anytime.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleBalanceVisibility()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Toggle Balance Visibility">
+                            <svg class="eye-icon-open w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            <svg class="eye-icon-closed w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                        </button>
+                        <div class="w-8 h-8 rounded-full bg-pacific-gold text-pacific-green font-display font-bold text-xs flex items-center justify-center">
+                            MK
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DESKTOP TOP BAR (Visible on lg and above) -->
+            <header class="hidden lg:flex items-center justify-between bg-white border-b border-slate-200/80 px-8 py-4 sticky top-0 z-20">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h2 id="desktop-page-title" class="font-display font-bold text-xl text-pacific-green">Personal Banking</h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pacific-greenSoft text-pacific-green border border-emerald-200">PGK Currency</span>
+                    </div>
+                    <p id="desktop-page-subtitle" class="text-xs text-slate-500 mt-0.5">Welcome back, Merea Kila • Last login today at 08:14 AM (Port Moresby, PNG)</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Balance Privacy Toggle -->
+                    <button onclick="toggleBalanceVisibility()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                        <svg class="eye-icon-open w-4 h-4 text-pacific-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <svg class="eye-icon-closed w-4 h-4 text-slate-500 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                        </svg>
+                        <span id="privacy-toggle-label">Hide Balances</span>
+                    </button>
+
+                    <!-- Quick Transfer CTA -->
+                    <button onclick="switchTab('payments')" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-pacific-green hover:bg-pacific-greenLight text-white text-xs font-semibold shadow-sm transition">
+                        <svg class="w-4 h-4 text-pacific-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        <span>Quick Transfer</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- DYNAMIC VIEW CONTAINER -->
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+                <!-- ========================================================== -->
+                <!-- VIEW 1: PERSONAL BANKING (DEFAULT)                         -->
+                <!-- ========================================================== -->
+                <section id="view-personal" class="view-section space-y-6">
+
+                    <!-- Total Portfolio Banner + Quick Actions -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        <!-- Hero Net Worth Card -->
+                        <div class="xl:col-span-2 rounded-2xl bg-gradient-to-br from-pacific-green via-pacific-greenLight to-[#082B21] text-white p-6 sm:p-7 shadow-premium relative overflow-hidden">
+                            <!-- Subtle Decorative Rings -->
+                            <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full border border-pacific-gold/20 pointer-events-none"></div>
+                            <div class="absolute -right-4 -bottom-16 w-44 h-44 rounded-full bg-pacific-teal/20 blur-2xl pointer-events-none"></div>
+
+                            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-pacific-gold">Total Kina Liquidity</span>
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-emerald-200">PGK</span>
+                                    </div>
+                                    <div class="mt-2 flex items-baseline gap-2">
+                                        <h3 id="total-net-worth" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white balance-value">K 194,230.50</h3>
+                                    </div>
+                                    <p class="mt-2 text-xs text-emerald-200/90 flex items-center gap-1.5">
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-300 font-semibold">+K 4,820.00</span>
+                                        <span>net inflow this month across 3 active accounts</span>
+                                    </p>
+                                </div>
+
+                                <div class="flex sm:flex-col gap-2.5 shrink-0">
+                                    <button onclick="openPaymentPreset('internal')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-pacific-gold hover:bg-amber-400 text-pacific-green font-bold text-xs shadow transition flex items-center justify-center gap-2">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                        </svg>
+                                        <span>Transfer Kina</span>
+                                    </button>
+                                    <button onclick="openPaymentPreset('bill')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 transition flex items-center justify-center gap-2">
+                                        <svg class="w-4 h-4 text-pacific-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <span>Pay PNG Bills</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions Card -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-display font-bold text-sm text-pacific-green">Quick Actions</h4>
+                                <span class="text-[11px] font-medium text-pacific-teal">Instant 24/7</span>
+                            </div>
+                            <div class="grid grid-cols-4 xl:grid-cols-2 gap-2.5">
+                                <button onclick="openPaymentPreset('domestic')" class="group p-3 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-pacific-greenSoft hover:border-emerald-200 transition flex flex-col items-center justify-center text-center gap-1.5">
+                                    <div class="w-9 h-9 rounded-lg bg-pacific-green text-pacific-gold flex items-center justify-center group-hover:scale-105 transition">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-pacific-green">Transfer</span>
+                                </button>
+
+                                <button onclick="openPaymentPreset('bill')" class="group p-3 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-pacific-tealSoft hover:border-teal-200 transition flex flex-col items-center justify-center text-center gap-1.5">
+                                    <div class="w-9 h-9 rounded-lg bg-pacific-teal text-white flex items-center justify-center group-hover:scale-105 transition">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-pacific-teal">Pay Bills</span>
+                                </button>
+
+                                <button onclick="openPaymentPreset('topup')" class="group p-3 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-pacific-goldSoft hover:border-amber-200 transition flex flex-col items-center justify-center text-center gap-1.5">
+                                    <div class="w-9 h-9 rounded-lg bg-pacific-gold text-pacific-green flex items-center justify-center group-hover:scale-105 transition">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700 group-hover:text-amber-800">Top-Up</span>
+                                </button>
+
+                                <button onclick="downloadStatementToast()" class="group p-3 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-slate-100 hover:border-slate-300 transition flex flex-col items-center justify-center text-center gap-1.5">
+                                    <div class="w-9 h-9 rounded-lg bg-slate-800 text-white flex items-center justify-center group-hover:scale-105 transition">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-700">Statements</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Summary Cards (3 Accounts) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <h3 class="font-display font-bold text-base text-pacific-green">Your Kina Accounts</h3>
+                            <button onclick="toggleAccountNumbers()" id="mask-acct-btn" class="text-xs font-semibold text-pacific-teal hover:text-pacific-green transition flex items-center gap-1">
+                                <span>Show Full Account Numbers</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <!-- Account 1: Everyday Kina Account -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover transition relative overflow-hidden">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-pacific-green"></div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-pacific-greenSoft text-pacific-green">Transaction</span>
+                                        <h4 class="font-display font-bold text-base text-slate-900 mt-2">Everyday Kina Account</h4>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5 acct-number" data-masked="•••• •••• 4821" data-full="1004 8920 4821">•••• •••• 4821</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-xl bg-pacific-greenSoft text-pacific-green flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Available Balance</p>
+                                        <p id="bal-everyday" class="font-display font-bold text-xl text-pacific-green mt-0.5 balance-value">K 45,280.50</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">BSB 088-294</span>
+                                </div>
+                            </div>
+
+                            <!-- Account 2: Pacific Gold Savings -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover transition relative overflow-hidden">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-pacific-gold"></div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-pacific-goldSoft text-amber-800">4.65% p.a. Bonus</span>
+                                        <h4 class="font-display font-bold text-base text-slate-900 mt-2">Pacific Gold Savings</h4>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5 acct-number" data-masked="•••• •••• 9104" data-full="1004 7731 9104">•••• •••• 9104</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-xl bg-pacific-goldSoft text-amber-700 flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Saved Balance</p>
+                                        <p id="bal-savings" class="font-display font-bold text-xl text-slate-900 mt-0.5 balance-value">K 68,950.00</p>
+                                    </div>
+                                    <span class="text-xs font-semibold text-amber-700">+K 264.10/mo</span>
+                                </div>
+                            </div>
+
+                            <!-- Account 3: Kina Term Deposit -->
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card hover:shadow-card-hover transition relative overflow-hidden">
+                                <div class="absolute top-0 left-0 right-0 h-1 bg-pacific-teal"></div>
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-pacific-tealSoft text-pacific-teal">Fixed 12 Months</span>
+                                        <h4 class="font-display font-bold text-base text-slate-900 mt-2">Kina Term Deposit</h4>
+                                        <p class="text-xs text-slate-500 font-mono mt-0.5 acct-number" data-masked="•••• •••• 3390" data-full="2009 4410 3390">•••• •••• 3390</p>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-xl bg-pacific-tealSoft text-pacific-teal flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mt-5 pt-4 border-t border-slate-100 flex items-end justify-between">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Principal Locked</p>
+                                        <p id="bal-term" class="font-display font-bold text-xl text-slate-900 mt-0.5 balance-value">K 80,000.00</p>
+                                    </div>
+                                    <span class="text-xs font-medium text-slate-500">Matures Aug 2027</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spending Analytics & Recent Transactions Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <!-- Spending Analytics Breakdown (5 cols) -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <h3 class="font-display font-bold text-base text-pacific-green">Monthly Kina Outflow</h3>
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Dec 2026</span>
+                                </div>
+                                <p class="text-xs text-slate-500">Categorized expenditure from Everyday Kina Account</p>
+
+                                <!-- Total Spent Highlight -->
+                                <div class="mt-5 p-4 rounded-xl bg-pacific-surface border border-slate-200/70 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs text-slate-500 font-medium">Total Monthly Spend</p>
+                                        <p class="font-display font-bold text-2xl text-pacific-green mt-0.5 balance-value">K 11,420.00</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="inline-flex items-center text-xs font-semibold text-pacific-teal bg-pacific-tealSoft px-2.5 py-1 rounded-full">
+                                            76% of K 15k Budget
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Category Progress Bars -->
+                                <div class="mt-5 space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-700 flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-pacific-green"></span>
+                                                Air Niugini & Regional Travel
+                                            </span>
+                                            <span class="text-slate-900 balance-value">K 4,350.00 (38%)</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="bg-pacific-green h-full rounded-full" style="width: 38%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-700 flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-pacific-teal"></span>
+                                                Retail & Groceries (Brian Bell / RH)
+                                            </span>
+                                            <span class="text-slate-900 balance-value">K 3,420.00 (30%)</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="bg-pacific-teal h-full rounded-full" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-700 flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-pacific-gold"></span>
+                                                PNG Power, Water & Digicel Fibre
+                                            </span>
+                                            <span class="text-slate-900 balance-value">K 2,180.00 (19%)</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="bg-pacific-gold h-full rounded-full" style="width: 19%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-700 flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                                                Dining & Harbourside Hospitality
+                                            </span>
+                                            <span class="text-slate-900 balance-value">K 1,470.00 (13%)</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="bg-slate-400 h-full rounded-full" style="width: 13%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <span class="text-slate-500">Smart Savings Auto-Roundup</span>
+                                <span class="font-bold text-pacific-green">+K 185.50 saved this month</span>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions Ledger (7 cols) -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card flex flex-col">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-pacific-green">Recent Kina Transactions</h3>
+                                    <p class="text-xs text-slate-500">Real-time ledger across Port Moresby & Nationwide merchants</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="relative flex-1 sm:w-44">
+                                        <input type="text" id="tx-search" oninput="renderTransactions()" placeholder="Search merchant..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                    </div>
+                                    <select id="tx-filter" onchange="renderTransactions()" class="text-xs rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-medium text-slate-700 focus:outline-none focus:border-pacific-teal">
+                                        <option value="all">All</option>
+                                        <option value="debit">Debits</option>
+                                        <option value="credit">Credits</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Transactions List -->
+                            <div id="transactions-list" class="divide-y divide-slate-100 flex-1 overflow-y-auto max-h-[370px] pr-1">
+                                <!-- Populated via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================== -->
+                <!-- VIEW 2: BUSINESS BANKING                                   -->
+                <!-- ========================================================== -->
+                <section id="view-business" class="view-section hidden space-y-6">
+                    <!-- Corporate Treasury Header -->
+                    <div class="rounded-2xl bg-pacific-green text-white p-6 sm:p-7 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pacific-gold text-pacific-green uppercase">Corporate Treasury</span>
+                                <span class="text-xs text-emerald-200">TIN: 500-894-221 • Kumul Logistics PNG Ltd</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl mt-2">Corporate Operating Liquidity</h3>
+                            <p class="text-xs text-emerald-200/80 mt-1">Multi-currency trade facility & domestic kina clearing (Port Moresby HQ & Lae Port)</p>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 sm:min-w-[260px]">
+                            <p class="text-xs text-emerald-200 font-medium">Consolidated Kina Facility</p>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-pacific-gold mt-1 balance-value">K 1,482,900.00</p>
+                            <p class="text-[11px] text-emerald-200 mt-1">Overdraft Limit: K 500,000.00 Available</p>
+                        </div>
+                    </div>
+
+                    <!-- Corporate Metrics Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Payroll Batch Status -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pacific-teal">Fortnightly Payroll</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ready to Authorize</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mt-2">Batch #PNG-2026-25</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">142 Staff across Port Moresby, Lae & Kokopo</p>
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] text-slate-400 font-semibold uppercase">Total Disbursement</p>
+                                    <p class="font-display font-bold text-lg text-pacific-green balance-value">K 318,450.00</p>
+                                </div>
+                                <button onclick="authorizePayroll(this)" class="px-3.5 py-2 rounded-xl bg-pacific-green hover:bg-pacific-greenLight text-white text-xs font-semibold transition">
+                                    Approve Batch
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Merchant POS Settlements -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">EFTPOS & QR Terminals</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pacific-goldSoft text-amber-800">18 Active Terminals</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mt-2">Same-Day Kina Settlement</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Cleared via Pacific Switch & Visa/Mastercard</p>
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] text-slate-400 font-semibold uppercase">Today's Volume</p>
+                                    <p class="font-display font-bold text-lg text-slate-900 balance-value">K 42,615.80</p>
+                                </div>
+                                <span class="text-xs font-semibold text-pacific-teal">Auto-Sweep 17:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Trade Finance & Letters of Credit -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-card">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pacific-green">Import / Export LC</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-pacific-tealSoft text-pacific-teal">3 Active LCs</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mt-2">Lae Port Cargo Clearing</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Australia & Singapore Supplier Settlements</p>
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] text-slate-400 font-semibold uppercase">Committed Exposure</p>
+                                    <p class="font-display font-bold text-lg text-slate-900 balance-value">K 612,000.00</p>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">BPNG Compliant</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FX Treasury Desk Table -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-pacific-green">Pacific Corporate FX Treasury Rates (PGK Base)</h3>
+                                <p class="text-xs text-slate-500">Indicative telegraphic transfer rates for Papua New Guinean Kina</p>
+                            </div>
+                            <span class="text-xs font-semibold text-pacific-teal bg-pacific-tealSoft px-3 py-1 rounded-full self-start">Updated: BPNG Morning Fixing</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                        <th class="py-3 px-3">Currency Pair</th>
+                                        <th class="py-3 px-3">Country / Corridor</th>
+                                        <th class="py-3 px-3">Bank Buys (TT)</th>
+                                        <th class="py-3 px-3">Bank Sells (TT)</th>
+                                        <th class="py-3 px-3 text-right">K 10,000 Equivalent</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="py-3.5 px-3 font-bold text-pacific-green">PGK / AUD</td>
+                                        <td class="py-3.5 px-3 text-slate-600">Australian Dollar (Brisbane / Sydney)</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.3910</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.3775</td>
+                                        <td class="py-3.5 px-3 text-right font-bold text-slate-900">AUD 3,775.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="py-3.5 px-3 font-bold text-pacific-green">PGK / USD</td>
+                                        <td class="py-3.5 px-3 text-slate-600">US Dollar (International Trade)</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.2565</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.2470</td>
+                                        <td class="py-3.5 px-3 text-right font-bold text-slate-900">USD 2,470.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="py-3.5 px-3 font-bold text-pacific-green">PGK / NZD</td>
+                                        <td class="py-3.5 px-3 text-slate-600">New Zealand Dollar (Auckland)</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.4280</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.4135</td>
+                                        <td class="py-3.5 px-3 text-right font-bold text-slate-900">NZD 4,135.00</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/80">
+                                        <td class="py-3.5 px-3 font-bold text-pacific-green">PGK / SGD</td>
+                                        <td class="py-3.5 px-3 text-slate-600">Singapore Dollar (Asian Freight)</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.3440</td>
+                                        <td class="py-3.5 px-3 font-mono font-medium">0.3315</td>
+                                        <td class="py-3.5 px-3 text-right font-bold text-slate-900">SGD 3,315.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================== -->
+                <!-- VIEW 3: PAYMENTS & KINA TRANSFER SIMULATOR                 -->
+                <!-- ========================================================== -->
+                <section id="view-payments" class="view-section hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <!-- Interactive Transfer & Bill Pay Form (7 cols) -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-card">
+                            <div class="flex items-center justify-between mb-5">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-pacific-green">Send Kina & Pay PNG Bills</h3>
+                                    <p class="text-xs text-slate-500">Instant internal clearing, domestic PNG banks & utility billers</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-pacific-goldSoft text-amber-800 text-xs font-bold">Zero Fee Internal</span>
+                            </div>
+
+                            <!-- Payment Mode Selector -->
+                            <div class="grid grid-cols-3 gap-2 p-1.5 rounded-xl bg-slate-100 mb-6">
+                                <button type="button" onclick="setPaymentMode('internal')" id="pmode-internal" class="pmode-btn py-2 px-3 rounded-lg text-xs font-bold bg-white text-pacific-green shadow-sm transition">
+                                    Own Accounts
+                                </button>
+                                <button type="button" onclick="setPaymentMode('domestic')" id="pmode-domestic" class="pmode-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                    PNG Bank Transfer
+                                </button>
+                                <button type="button" onclick="setPaymentMode('bill')" id="pmode-bill" class="pmode-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                    Pay PNG Bills
+                                </button>
+                            </div>
+
+                            <form id="payment-form" onsubmit="handlePaymentSubmit(event)" class="space-y-4">
+                                <!-- Source Account -->
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">From Kina Account</label>
+                                    <select id="pay-from" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        <option value="everyday">Everyday Kina Account (•••• 4821) — Avail: K 45,280.50</option>
+                                        <option value="savings">Pacific Gold Savings (•••• 9104) — Avail: K 68,950.00</option>
+                                    </select>
+                                </div>
+
+                                <!-- Dynamic Destination Fields -->
+                                <div id="field-internal">
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">To Destination Account</label>
+                                    <select id="pay-to-internal" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        <option value="savings">Pacific Gold Savings (•••• 9104) — 4.65% p.a.</option>
+                                        <option value="everyday">Everyday Kina Account (•••• 4821)</option>
+                                    </select>
+                                </div>
+
+                                <div id="field-domestic" class="hidden space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Recipient PNG Bank</label>
+                                            <select id="pay-bank" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                                <option value="BSP Financial Group">BSP Financial Group (BSB 088-294)</option>
+                                                <option value="Kina Bank PNG">Kina Bank PNG (BSB 028-012)</option>
+                                                <option value="Westpac PNG">Westpac PNG (BSB 038-004)</option>
+                                                <option value="ANZ PNG">ANZ PNG (BSB 018-910)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Account Number</label>
+                                            <input type="text" id="pay-acct-num" placeholder="e.g. 7019284410" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Recipient Full Name</label>
+                                        <input type="text" id="pay-recipient-name" placeholder="e.g. Tau Vagi / Highlands Coffee Traders" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                    </div>
+                                </div>
+
+                                <div id="field-bill" class="hidden space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Registered PNG Biller</label>
+                                            <select id="pay-biller" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                                <option value="PNG Power Easipay">PNG Power Ltd (Easipay Token)</option>
+                                                <option value="Digicel PNG Top-Up">Digicel PNG (Mobile / Fibre)</option>
+                                                <option value="bmobile PNG">bmobile PNG Prepaid</option>
+                                                <option value="Water PNG">Water PNG (Port Moresby)</option>
+                                                <option value="Air Niugini">Air Niugini Ticket Payment</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Meter / Phone / Customer Ref</label>
+                                            <input type="text" id="pay-biller-ref" placeholder="e.g. 0421 8892 110 or 71234567" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm font-mono text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Amount in PGK & Reference -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Amount (PGK / K)</label>
+                                        <div class="relative">
+                                            <span class="absolute left-3.5 top-3 font-display font-bold text-pacific-green text-sm">K</span>
+                                            <input type="number" id="pay-amount" step="0.01" min="1" required placeholder="0.00" class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3.5 py-3 text-sm font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Payment Reference</label>
+                                        <input type="text" id="pay-memo" placeholder="e.g. Monthly Power / Family Support" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-800 focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                    </div>
+                                </div>
+
+                                <!-- Error Message Box -->
+                                <div id="pay-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-pacific-green hover:bg-pacific-greenLight text-white font-display font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                        <span>Authorize & Send Kina Now</span>
+                                        <svg class="w-4 h-4 text-pacific-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Saved PNG Payees & Scheduled Bills (5 cols) -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+                                <h4 class="font-display font-bold text-base text-pacific-green mb-1">One-Tap PNG Billers</h4>
+                                <p class="text-xs text-slate-500 mb-4">Pre-verified Papua New Guinea utility & telecom accounts</p>
+
+                                <div class="space-y-2.5">
+                                    <button type="button" onclick="quickFillBiller('PNG Power Easipay', '0421-8892-110', 250)" class="w-full p-3 rounded-xl border border-slate-200/80 hover:border-pacific-teal hover:bg-pacific-tealSoft/30 transition flex items-center justify-between text-left">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">PPL</div>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">PNG Power Easipay</p>
+                                                <p class="text-[11px] text-slate-500 font-mono">Meter: 0421-8892-110</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold text-pacific-teal">K 250.00 →</span>
+                                    </button>
+
+                                    <button type="button" onclick="quickFillBiller('Digicel PNG Top-Up', '7184 2290', 75)" class="w-full p-3 rounded-xl border border-slate-200/80 hover:border-pacific-teal hover:bg-pacific-tealSoft/30 transition flex items-center justify-between text-left">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center">DIG</div>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Digicel PNG Data & Voice</p>
+                                                <p class="text-[11px] text-slate-500 font-mono">+675 7184 2290</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold text-pacific-teal">K 75.00 →</span>
+                                    </button>
+
+                                    <button type="button" onclick="quickFillBiller('Water PNG', 'WTR-993012', 140)" class="w-full p-3 rounded-xl border border-slate-200/80 hover:border-pacific-teal hover:bg-pacific-tealSoft/30 transition flex items-center justify-between text-left">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-9 h-9 rounded-lg bg-teal-100 text-teal-800 font-bold text-xs flex items-center justify-center">WTR</div>
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-800">Water PNG (NCD Account)</p>
+                                                <p class="text-[11px] text-slate-500 font-mono">Acct: WTR-993012</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold text-pacific-teal">K 140.00 →</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl bg-pacific-greenSoft border border-emerald-200 p-5">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-pacific-green text-pacific-gold flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-pacific-green">Kina Automated Clearing House (KATS)</h5>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">Transfers to BSP, Kina Bank, Westpac, and ANZ submitted before 15:30 PGT settle same business day.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================== -->
+                <!-- VIEW 4: SECURITY & CARD CONTROLS                           -->
+                <!-- ========================================================== -->
+                <section id="view-security" class="view-section hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <!-- Virtual & Physical Card Controls (6 cols) -->
+                        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card space-y-5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-pacific-green">Pacific Gold Visa Debit Card</h3>
+                                    <p class="text-xs text-slate-500">Instant card lock & channel permissions</p>
+                                </div>
+                                <span id="card-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Active</span>
+                            </div>
+
+                            <!-- Visual Bank Card -->
+                            <div id="visual-debit-card" class="rounded-2xl bg-gradient-to-tr from-pacific-green via-[#0E4A38] to-pacific-teal p-6 text-white shadow-lg transition-all duration-300 relative overflow-hidden">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display font-bold text-sm tracking-wider text-pacific-gold">PACIFIC DIGITAL</span>
+                                    <span class="text-xs font-bold uppercase tracking-widest text-white/80">VISA PLATINUM</span>
+                                </div>
+                                <div class="my-6">
+                                    <div class="w-10 h-7 rounded bg-gradient-to-br from-amber-200 to-pacific-gold mb-3 opacity-90"></div>
+                                    <p class="font-mono text-base sm:text-lg tracking-widest">4532 •••• •••• 8849</p>
+                                </div>
+                                <div class="flex items-end justify-between text-xs">
+                                    <div>
+                                        <p class="text-[10px] text-emerald-200 uppercase">Cardholder</p>
+                                        <p class="font-semibold tracking-wide">MEREA KILA</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-emerald-200 uppercase">Expires</p>
+                                        <p class="font-mono font-semibold">09/29</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Toggle Controls -->
+                            <div class="space-y-3 pt-1">
+                                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Temporary Card Freeze</p>
+                                        <p class="text-[11px] text-slate-500">Instantly block all POS, ATM & online purchases</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="toggle-card-freeze" onchange="toggleCardFreeze()" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                                    </label>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">International & Online E-Commerce</p>
+                                        <p class="text-[11px] text-slate-500">Allow AUD/USD overseas merchants & flight bookings</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked onchange="showToast('International e-commerce preference updated.')" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pacific-teal"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Authentication & Daily Kina Limits (6 cols) -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <!-- Daily Transfer Limit Slider -->
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="font-display font-bold text-base text-pacific-green">Daily Kina Transfer Limit</h3>
+                                    <span id="limit-display" class="font-display font-bold text-base text-pacific-teal">K 25,000.00</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-4">Adjust your maximum 24-hour outbound domestic clearing cap</p>
+                                <input type="range" id="limit-slider" min="1000" max="100000" step="1000" value="25000" oninput="updateKinaLimit(this.value)" class="w-full accent-pacific-green cursor-pointer">
+                                <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                                    <span>K 1,000</span>
+                                    <span>K 50,000</span>
+                                    <span>K 100,000</span>
+                                </div>
+                            </div>
+
+                            <!-- 2FA & Biometric Security -->
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card space-y-4">
+                                <h3 class="font-display font-bold text-base text-pacific-green">Authentication & Session Guard</h3>
+
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800">Pacific Soft-Token & Biometrics</p>
+                                        <p class="text-[11px] text-slate-500">Hardware-backed passkey for transfers over K 2,000</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-pacific-greenSoft text-pacific-green text-xs font-bold">Enabled</span>
+                                </div>
+
+                                <div class="pt-3 border-t border-slate-100">
+                                    <p class="text-xs font-bold text-slate-700 mb-2.5">Recent Verified Logins</p>
+                                    <div class="space-y-2 text-xs">
+                                        <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50">
+                                            <div>
+                                                <p class="font-semibold text-slate-800">iPhone 16 Pro • Pacific Mobile App</p>
+                                                <p class="text-[11px] text-slate-500">Port Moresby, NCD • Digicel 4G LTE</p>
+                                            </div>
+                                            <span class="text-emerald-700 font-semibold">Current</span>
+                                        </div>
+                                        <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50">
+                                            <div>
+                                                <p class="font-semibold text-slate-800">MacBook Pro • Chrome Desktop</p>
+                                                <p class="text-[11px] text-slate-500">Waigani Corporate Precinct • Yesterday</p>
+                                            </div>
+                                            <span class="text-slate-400">Verified</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================== -->
+                <!-- VIEW 5: HELP & PNG CUSTOMER SUPPORT                        -->
+                <!-- ========================================================== -->
+                <section id="view-help" class="view-section hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <!-- Searchable FAQ Accordion (7 cols) -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+                            <h3 class="font-display font-bold text-lg text-pacific-green">Help Centre & Banking Guides</h3>
+                            <p class="text-xs text-slate-500 mt-0.5 mb-4">Answers for Personal & Corporate Pacific Digital Banking clients</p>
+
+                            <div class="relative mb-5">
+                                <input type="text" id="faq-search" oninput="filterFaqs()" placeholder="Search Kina transfers, Easipay tokens, FX rates, card freeze..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+
+                            <div id="faq-list" class="space-y-3">
+                                <div class="faq-item border border-slate-200/80 rounded-xl overflow-hidden">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left flex items-center justify-between bg-slate-50/60 hover:bg-slate-50 transition">
+                                        <span class="text-xs font-bold text-slate-800">How fast are domestic Kina (PGK) transfers to other PNG banks?</span>
+                                        <span class="text-pacific-teal font-bold text-sm">+</span>
+                                    </button>
+                                    <div class="faq-body hidden p-4 text-xs text-slate-600 leading-relaxed bg-white border-t border-slate-100">
+                                        Transfers between Pacific Digital Banking accounts are instantaneous 24/7. Transfers to BSP, Kina Bank, Westpac PNG, and ANZ PNG submitted before 15:30 PGT clear the same business day via the Kina Automated Transfer System (KATS).
+                                    </div>
+                                </div>
+
+                                <div class="faq-item border border-slate-200/80 rounded-xl overflow-hidden">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left flex items-center justify-between bg-slate-50/60 hover:bg-slate-50 transition">
+                                        <span class="text-xs font-bold text-slate-800">Where do I receive my PNG Power Easipay 20-digit token after paying?</span>
+                                        <span class="text-pacific-teal font-bold text-sm">+</span>
+                                    </button>
+                                    <div class="faq-body hidden p-4 text-xs text-slate-600 leading-relaxed bg-white border-t border-slate-100">
+                                        Immediately upon authorizing a PNG Power Easipay bill payment in the Payments tab, your 20-digit voucher token appears on your digital receipt and is sent via SMS to your registered Digicel or bmobile number.
+                                    </div>
+                                </div>
+
+                                <div class="faq-item border border-slate-200/80 rounded-xl overflow-hidden">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full p-4 text-left flex items-center justify-between bg-slate-50/60 hover:bg-slate-50 transition">
+                                        <span class="text-xs font-bold text-slate-800">What should I do if my Pacific Gold Visa card is lost or stolen?</span>
+                                        <span class="text-pacific-teal font-bold text-sm">+</span>
+                                    </button>
+                                    <div class="faq-body hidden p-4 text-xs text-slate-600 leading-relaxed bg-white border-t border-slate-100">
+                                        Navigate to the <strong>Security</strong> tab and toggle <strong>Temporary Card Freeze</strong> immediately. You can also contact our 24/7 Port Moresby Fraud & Card Operations desk on +675 308 8800 for an instant replacement card pickup at Harbour City or Lae Top Town.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 24/7 PNG Support Contact & Quick Message (5 cols) -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="rounded-2xl bg-pacific-green text-white p-6 shadow-card">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pacific-gold text-pacific-green uppercase">24/7 PNG Concierge</span>
+                                <h4 class="font-display font-bold text-lg mt-2">Port Moresby & Nationwide Desk</h4>
+                                <p class="text-xs text-emerald-200 mt-1">Speak directly with a local Pacific Digital specialist</p>
+
+                                <div class="mt-4 space-y-2.5 text-xs">
+                                    <div class="p-3 rounded-xl bg-white/10 flex justify-between items-center">
+                                        <span class="text-emerald-200">Toll-Free Nationwide</span>
+                                        <span class="font-mono font-bold text-white">180 8800</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/10 flex justify-between items-center">
+                                        <span class="text-emerald-200">Port Moresby Direct</span>
+                                        <span class="font-mono font-bold text-white">+675 308 8800</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-white/10 flex justify-between items-center">
+                                        <span class="text-emerald-200">Flagship Branches</span>
+                                        <span class="font-semibold text-pacific-gold">Harbour City • Waigani • Lae</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form onsubmit="handleSupportSubmit(event)" class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card space-y-3.5">
+                                <h4 class="font-display font-bold text-sm text-pacific-green">Send Priority Support Request</h4>
+                                <input type="text" required placeholder="Subject (e.g. FX Forward Quote / Statement Request)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none focus:border-pacific-teal">
+                                <textarea rows="3" required placeholder="How can our Port Moresby banking team assist you?" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs focus:bg-white focus:outline-none focus:border-pacific-teal"></textarea>
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-pacific-teal hover:bg-teal-700 text-white font-bold text-xs transition">
+                                    Submit Priority Ticket
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MOBILE BOTTOM NAVIGATION BAR (Visible below lg)                    -->
+    <!-- ================================================================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 px-2 py-1.5 z-40 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]" aria-label="Mobile Navigation">
+        <div class="grid grid-cols-5 gap-1">
+            <button onclick="switchTab('personal')" data-mobile-nav="personal" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-pacific-green font-bold">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                </svg>
+                <span class="text-[10px] mt-0.5">Personal</span>
+            </button>
+
+            <button onclick="switchTab('business')" data-mobile-nav="business" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <span class="text-[10px] mt-0.5">Business</span>
+            </button>
+
+            <button onclick="switchTab('payments')" data-mobile-nav="payments" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+                <div class="w-9 h-9 -mt-4 rounded-full bg-pacific-green text-pacific-gold shadow-md flex items-center justify-center border-2 border-white">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                </div>
+                <span class="text-[10px] mt-0.5">Payments</span>
+            </button>
+
+            <button onclick="switchTab('security')" data-mobile-nav="security" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-[10px] mt-0.5">Security</span>
+            </button>
+
+            <button onclick="switchTab('help')" data-mobile-nav="help" class="mobile-nav-item flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <span class="text-[10px] mt-0.5">Help</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- TRANSACTION RECEIPT MODAL                                          -->
+    <!-- ================================================================== -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-pacific-green p-6 text-center text-white relative">
+                <div class="w-12 h-12 rounded-full bg-pacific-gold text-pacific-green mx-auto flex items-center justify-center shadow-md mb-3">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h4 class="font-display font-bold text-lg">Kina Payment Confirmed</h4>
+                <p class="text-xs text-emerald-200 mt-0.5">Pacific Digital Banking • Official Receipt</p>
+            </div>
+            <div class="p-6 space-y-3 text-xs">
+                <div class="text-center pb-4 border-b border-dashed border-slate-200">
+                    <p class="text-slate-400 uppercase font-semibold tracking-wider">Amount Transferred</p>
+                    <p id="receipt-amount" class="font-display font-extrabold text-3xl text-pacific-green mt-1">K 0.00</p>
+                </div>
+                <div class="flex justify-between py-1">
+                    <span class="text-slate-500">Beneficiary / Biller</span>
+                    <span id="receipt-to" class="font-bold text-slate-800 text-right">—</span>
+                </div>
+                <div class="flex justify-between py-1">
+                    <span class="text-slate-500">From Account</span>
+                    <span id="receipt-from" class="font-semibold text-slate-800">—</span>
+                </div>
+                <div class="flex justify-between py-1">
+                    <span class="text-slate-500">Reference / Token</span>
+                    <span id="receipt-ref" class="font-mono font-semibold text-pacific-teal">—</span>
+                </div>
+                <div class="flex justify-between py-1">
+                    <span class="text-slate-500">KATS Receipt ID</span>
+                    <span id="receipt-id" class="font-mono text-slate-700">PDB-994821</span>
+                </div>
+
+                <div class="pt-4 flex gap-2.5">
+                    <button onclick="closeReceiptModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-pacific-green hover:bg-pacific-greenLight text-white font-bold transition">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- TOAST NOTIFICATION BANNER                                          -->
+    <!-- ================================================================== -->
+    <div id="toast-banner" class="fixed top-4 right-4 z-50 hidden max-w-sm bg-pacific-green text-white px-4 py-3 rounded-xl shadow-xl border border-pacific-gold/40 flex items-center gap-3 text-xs font-medium">
+        <span class="w-2 h-2 rounded-full bg-pacific-gold shrink-0"></span>
+        <span id="toast-message">Action completed.</span>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- APPLICATION LOGIC & INTERACTIVITY                                  -->
+    <!-- ================================================================== -->
+    <script>
+        // 1. State Management
+        const state = {
+            balancesHidden: false,
+            accountsMasked: true,
+            paymentMode: 'internal',
+            balances: {
+                everyday: 45280.50,
+                savings: 68950.00,
+                term: 80000.00
+            },
+            transactions: [
+                {
+                    id: 'TX-901',
+                    title: 'Air Niugini Online Ticketing',
+                    category: 'Travel • Port Moresby → Lae',
+                    date: 'Today, 09:42 AM',
+                    amount: -1240.00,
+                    type: 'debit',
+                    badge: 'AN'
+                },
+                {
+                    id: 'TX-902',
+                    title: 'Ok Tedi Mining Consulting Fee',
+                    category: 'Direct Credit • KATS Clearing',
+                    date: 'Yesterday, 04:15 PM',
+                    amount: 8500.00,
+                    type: 'credit',
+                    badge: 'OT'
+                },
+                {
+                    id: 'TX-903',
+                    title: 'Brian Bell Homecentre Gordons',
+                    category: 'Retail • Visa Debit •••• 8849',
+                    date: '04 Dec 2026',
+                    amount: -685.50,
+                    type: 'debit',
+                    badge: 'BB'
+                },
+                {
+                    id: 'TX-904',
+                    title: 'PNG Power Easipay Voucher',
+                    category: 'Utility Bill • Meter 0421-8892',
+                    date: '02 Dec 2026',
+                    amount: -300.00,
+                    type: 'debit',
+                    badge: 'PP'
+                },
+                {
+                    id: 'TX-905',
+                    title: 'RH Hypermarket Vision City',
+                    category: 'Groceries • EFTPOS',
+                    date: '30 Nov 2026',
+                    amount: -412.80,
+                    type: 'debit',
+                    badge: 'RH'
+                },
+                {
+                    id: 'TX-906',
+                    title: 'Pacific Gold Monthly Interest',
+                    category: 'Savings Yield • 4.65% p.a.',
+                    date: '28 Nov 2026',
+                    amount: 264.10,
+                    type: 'credit',
+                    badge: 'PG'
+                }
+            ]
+        };
+
+        // Format currency in Papua New Guinean Kina (PGK / K)
+        function formatKina(amount) {
+            const absVal = Math.abs(amount).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            return (amount < 0 ? '-K ' : 'K ') + absVal;
+        }
+
+        // Update all balance DOM elements
+        function refreshBalances() {
+            const total = state.balances.everyday + state.balances.savings + state.balances.term;
+            const netWorthEl = document.getElementById('total-net-worth');
+            const everydayEl = document.getElementById('bal-everyday');
+            const savingsEl = document.getElementById('bal-savings');
+            const termEl = document.getElementById('bal-term');
+
+            if (state.balancesHidden) {
+                document.querySelectorAll('.balance-value').forEach(el => {
+                    if (!el.dataset.real) el.dataset.real = el.textContent;
+                    el.textContent = 'K ••••••';
+                });
+            } else {
+                netWorthEl.textContent = formatKina(total);
+                everydayEl.textContent = formatKina(state.balances.everyday);
+                savingsEl.textContent = formatKina(state.balances.savings);
+                termEl.textContent = formatKina(state.balances.term);
+                // Re-render transactions to restore amounts
+                renderTransactions();
+            }
+
+            // Update Payment dropdown options
+            const payFrom = document.getElementById('pay-from');
+            if (payFrom) {
+                payFrom.options[0].text = `Everyday Kina Account (•••• 4821) — Avail: ${formatKina(state.balances.everyday)}`;
+                payFrom.options[1].text = `Pacific Gold Savings (•••• 9104) — Avail: ${formatKina(state.balances.savings)}`;
+            }
+        }
+
+        // Toggle Balance Privacy
+        function toggleBalanceVisibility() {
+            state.balancesHidden = !state.balancesHidden;
+            const label = document.getElementById('privacy-toggle-label');
+            if (label) label.textContent = state.balancesHidden ? 'Show Balances' : 'Hide Balances';
+
+            document.querySelectorAll('.eye-icon-open').forEach(el => el.classList.toggle('hidden', state.balancesHidden));
+            document.querySelectorAll('.eye-icon-closed').forEach(el => el.classList.toggle('hidden', !state.balancesHidden));
+
+            refreshBalances();
+        }
+
+        // Toggle Account Number Masking
+        function toggleAccountNumbers() {
+            state.accountsMasked = !state.accountsMasked;
+            const btn = document.getElementById('mask-acct-btn');
+            btn.querySelector('span').textContent = state.accountsMasked ? 'Show Full Account Numbers' : 'Mask Account Numbers';
+            document.querySelectorAll('.acct-number').forEach(el => {
+                el.textContent = state.accountsMasked ? el.dataset.masked : el.dataset.full;
+            });
+        }
+
+        // Navigation Switcher (Desktop + Mobile)
+        const viewMeta = {
+            personal: { title: 'Personal Banking', subtitle: 'Welcome back, Merea Kila • Last login today at 08:14 AM (Port Moresby, PNG)' },
+            business: { title: 'Business Banking', subtitle: 'Kumul Logistics PNG Ltd • Corporate Treasury & Multi-Currency Kina Clearing' },
+            payments: { title: 'Payments & Transfers', subtitle: 'Instant Kina clearing, domestic PNG banks & registered utility billers' },
+            security: { title: 'Security & Card Controls', subtitle: 'Manage your Pacific Gold Visa card, daily Kina limits & biometrics' },
+            help: { title: 'Help & PNG Support', subtitle: '24/7 Port Moresby & Nationwide customer assistance' }
+        };
+
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById(`view-${tabName}`);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            // Update Desktop Header Title
+            const titleEl = document.getElementById('desktop-page-title');
+            const subEl = document.getElementById('desktop-page-subtitle');
+            if (titleEl && viewMeta[tabName]) {
+                titleEl.textContent = viewMeta[tabName].title;
+                subEl.textContent = viewMeta[tabName].subtitle;
+            }
+
+            // Update Desktop Sidebar Active Styles
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const isMatch = btn.dataset.nav === tabName;
+                if (isMatch) {
+                    btn.className = 'nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all duration-150 bg-white/10 text-white border-l-4 border-pacific-gold';
+                    btn.querySelector('svg').classList.remove('text-emerald-300/80');
+                    btn.querySelector('svg').classList.add('text-pacific-gold');
+                } else {
+                    btn.className = 'nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/5 hover:text-white transition-all duration-150';
+                    btn.querySelector('svg').classList.remove('text-pacific-gold');
+                    btn.querySelector('svg').classList.add('text-emerald-300/80');
+                }
+            });
+
+            // Update Mobile Bottom Nav Active Styles
+            document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+                const isMatch = btn.dataset.mobileNav === tabName;
+                if (isMatch) {
+                    btn.classList.remove('text-slate-500', 'font-medium');
+                    btn.classList.add('text-pacific-green', 'font-bold');
+                } else {
+                    btn.classList.remove('text-pacific-green', 'font-bold');
+                    btn.classList.add('text-slate-500', 'font-medium');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Transactions List
+        function renderTransactions() {
+            const container = document.getElementById('transactions-list');
+            const query = (document.getElementById('tx-search')?.value || '').toLowerCase();
+            const filter = document.getElementById('tx-filter')?.value || 'all';
+
+            const filtered = state.transactions.filter(tx => {
+                const matchesQuery = tx.title.toLowerCase().includes(query) || tx.category.toLowerCase().includes(query);
+                const matchesType = filter === 'all' || tx.type === filter;
+                return matchesQuery && matchesType;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="py-10 text-center text-xs text-slate-400">No matching Kina transactions found.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(tx => {
+                const isCredit = tx.amount > 0;
+                const formattedAmt = state.balancesHidden ? 'K •••••' : (isCredit ? '+' + formatKina(tx.amount) : formatKina(tx.amount));
+                const badgeBg = isCredit ? 'bg-pacific-greenSoft text-pacific-green' : 'bg-slate-100 text-slate-700';
+                const amtColor = isCredit ? 'text-emerald-700' : 'text-slate-900';
+
+                return `
+                    <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 px-2 rounded-xl transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl ${badgeBg} font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                ${tx.badge}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${tx.title}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${tx.category} • ${tx.date}</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="font-display font-bold text-xs sm:text-sm ${amtColor}">${formattedAmt}</p>
+                            <span class="text-[10px] font-medium text-slate-400">Cleared</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Payments Simulator Controls
+        function setPaymentMode(mode) {
+            state.paymentMode = mode;
+            document.querySelectorAll('.pmode-btn').forEach(btn => {
+                btn.className = 'pmode-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            });
+            const activeBtn = document.getElementById(`pmode-${mode}`);
+            if (activeBtn) {
+                activeBtn.className = 'pmode-btn py-2 px-3 rounded-lg text-xs font-bold bg-white text-pacific-green shadow-sm transition';
+            }
+
+            document.getElementById('field-internal').classList.toggle('hidden', mode !== 'internal');
+            document.getElementById('field-domestic').classList.toggle('hidden', mode !== 'domestic');
+            document.getElementById('field-bill').classList.toggle('hidden', mode !== 'bill');
+            document.getElementById('pay-error').classList.add('hidden');
+        }
+
+        function openPaymentPreset(mode) {
+            switchTab('payments');
+            if (mode === 'topup') {
+                setPaymentMode('bill');
+                document.getElementById('pay-biller').value = 'Digicel PNG Top-Up';
+                document.getElementById('pay-biller-ref').value = '7184 2290';
+                document.getElementById('pay-amount').value = '50.00';
+            } else {
+                setPaymentMode(mode);
+            }
+        }
+
+        function quickFillBiller(biller, ref, amount) {
+            setPaymentMode('bill');
+            document.getElementById('pay-biller').value = biller;
+            document.getElementById('pay-biller-ref').value = ref;
+            document.getElementById('pay-amount').value = amount.toFixed(2);
+            showToast(`Loaded ${biller} preset.`);
+        }
+
+        function handlePaymentSubmit(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('pay-error');
+            errorBox.classList.add('hidden');
+
+            const fromKey = document.getElementById('pay-from').value;
+            const amount = parseFloat(document.getElementById('pay-amount').value);
+            const memo = document.getElementById('pay-memo').value.trim();
+
+            if (isNaN(amount) || amount <= 0) {
+                errorBox.textContent = 'Please enter a valid Kina (PGK) amount greater than K 0.00.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            if (amount > state.balances[fromKey]) {
+                errorBox.textContent = `Insufficient Kina funds in selected account (Available: ${formatKina(state.balances[fromKey])}).`;
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            let destinationLabel = '';
+            let categoryLabel = '';
+            let refDisplay = memo || 'Digital Transfer';
+
+            if (state.paymentMode === 'internal') {
+                const toKey = document.getElementById('pay-to-internal').value;
+                if (fromKey === toKey) {
+                    errorBox.textContent = 'Please select a different destination account for internal transfer.';
+                    errorBox.classList.remove('hidden');
+                    return;
+                }
+                state.balances[fromKey] -= amount;
+                state.balances[toKey] += amount;
+                destinationLabel = toKey === 'savings' ? 'Pacific Gold Savings (•••• 9104)' : 'Everyday Kina Account (•••• 4821)';
+                categoryLabel = 'Internal Kina Transfer';
+            } else if (state.paymentMode === 'domestic') {
+                const bank = document.getElementById('pay-bank').value;
+                const acct = document.getElementById('pay-acct-num').value.trim();
+                const recipient = document.getElementById('pay-recipient-name').value.trim();
+                if (!acct || !recipient) {
+                    errorBox.textContent = 'Please enter the recipient account number and full name.';
+                    errorBox.classList.remove('hidden');
+                    return;
+                }
+                state.balances[fromKey] -= amount;
+                destinationLabel = `${recipient} (${bank})`;
+                categoryLabel = `Domestic Transfer • ${acct}`;
+            } else if (state.paymentMode === 'bill') {
+                const biller = document.getElementById('pay-biller').value;
+                const billRef = document.getElementById('pay-biller-ref').value.trim();
+                if (!billRef) {
+                    errorBox.textContent = 'Please enter your meter, phone, or customer reference number.';
+                    errorBox.classList.remove('hidden');
+                    return;
+                }
+                state.balances[fromKey] -= amount;
+                destinationLabel = biller;
+                categoryLabel = `Bill Pay • Ref ${billRef}`;
+                if (biller.includes('Easipay')) {
+                    refDisplay = 'Token: 4829-1044-9921-7304-5512';
+                }
+            }
+
+            // Record transaction in ledger
+            state.transactions.unshift({
+                id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+                title: destinationLabel,
+                category: categoryLabel,
+                date: 'Just now',
+                amount: -amount,
+                type: 'debit',
+                badge: destinationLabel.substring(0, 2).toUpperCase()
+            });
+
+            refreshBalances();
+            renderTransactions();
+
+            // Populate & Show Receipt Modal
+            document.getElementById('receipt-amount').textContent = formatKina(amount);
+            document.getElementById('receipt-to').textContent = destinationLabel;
+            document.getElementById('receipt-from').textContent = fromKey === 'everyday' ? 'Everyday Kina (•••• 4821)' : 'Pacific Gold Savings (•••• 9104)';
+            document.getElementById('receipt-ref').textContent = refDisplay;
+            document.getElementById('receipt-id').textContent = 'PDB-' + Math.floor(100000 + Math.random() * 900000);
+
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('pay-amount').value = '';
+            document.getElementById('pay-memo').value = '';
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Security View Interactions
+        function toggleCardFreeze() {
+            const isFrozen = document.getElementById('toggle-card-freeze').checked;
+            const badge = document.getElementById('card-status-badge');
+            const card = document.getElementById('visual-debit-card');
+
+            if (isFrozen) {
+                badge.textContent = 'Frozen';
+                badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+                card.classList.add('grayscale', 'opacity-75');
+                showToast('Pacific Gold Visa card temporarily frozen.');
+            } else {
+                badge.textContent = 'Active';
+                badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                card.classList.remove('grayscale', 'opacity-75');
+                showToast('Pacific Gold Visa card reactivated.');
+            }
+        }
+
+        function updateKinaLimit(val) {
+            document.getElementById('limit-display').textContent = formatKina(parseFloat(val));
+        }
+
+        // Business Payroll Action
+        function authorizePayroll(btn) {
+            btn.textContent = 'Authorized ✓';
+            btn.disabled = true;
+            btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold cursor-default';
+            showToast('Payroll Batch #PNG-2026-25 queued for KATS settlement.');
+        }
+
+        // Help FAQ Accordion & Filter
+        function toggleFaq(btn) {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('span:last-child');
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        function filterFaqs() {
+            const q = document.getElementById('faq-search').value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.classList.toggle('hidden', !text.includes(q));
+            });
+        }
+
+        function handleSupportSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Priority support ticket sent to Port Moresby Desk.');
+        }
+
+        function downloadStatementToast() {
+            showToast('Generating certified PGK e-Statement (PDF)...');
+        }
+
+        // Non-blocking Toast Banner
+        let toastTimeout;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3400);
+        }
+
+        // Initialize Dashboard on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTransactions();
+            refreshBalances();
+        });
+    </script>
+</body>
+</html>
